@@ -46,7 +46,7 @@ oc import-image drtran/patientportal --from=drtran/patientportal --insecure --co
 
 ```
 oc new-app -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_ROOT_PASSWORD=password registry.access.redhat.com/openshift3/mysql-55-rhel7
-oc expose mysql-55-rhel7
+oc expose service mysql-55-rhel7
 ```
 
 ## you need to create database PatientPortal
@@ -212,6 +212,14 @@ You are logged in as:
 
 To login as administrator:
     oc login -u system:admin
+```
+
+## I installed kvm for ubuntu:
+```
+  wget https://github.com/dhiltgen/docker-machine-kvm/releases/download/v0.10.0/docker-machine-driver-kvm-ubuntu16.04
+  sudo mv docker-machine-driver-kvm-ubuntu16.04 /usr/local/bin/.
+  chmod +x /usr/local/bin/docker-machine-driver-kvm
+  sudo mv docker-machine-driver-kvm-ubuntu16.04 /usr/local/bin/docker-machine-driver-kvm
 ```
 
 
@@ -386,3 +394,231 @@ Weight:		100 (100%)
 Endpoints:	172.17.0.5:8080
 
 ```
+
+## Importing docker image from docker hub: drtran/patientportal
+
+```
+kiet@kiet-VirtualBox:~$ oc login -u system:admin
+Logged into "https://127.0.0.1:8443" as "system:admin" using existing credentials.
+
+You have access to the following projects and can switch between them with 'oc project <projectname>':
+
+    default
+    kube-public
+    kube-system
+  * myproject
+    openshift
+    openshift-infra
+    openshift-node
+    openshift-web-console
+
+Using project "myproject".
+kiet@kiet-VirtualBox:~$ oc adm registry
+--> Creating registry registry ...
+    serviceaccount "registry" created
+    error: clusterrolebindings "registry-registry-role" already exists
+    deploymentconfig "docker-registry" created
+    service "docker-registry" created
+--> Failed
+kiet@kiet-VirtualBox:~$ oc import-image^C
+kiet@kiet-VirtualBox:~$ oc import-image drtran/patientportal --from=drtran/patientportal --insecure --confirm=true --all=true
+The import completed successfully.
+
+Name:			patientportal
+Namespace:		myproject
+Created:		Less than a second ago
+Labels:			<none>
+Annotations:		openshift.io/image.dockerRepositoryCheck=2018-04-01T09:55:05Z
+Docker Pull Spec:	172.30.1.1:5000/myproject/patientportal
+Image Lookup:		local=false
+Unique Images:		1
+Tags:			1
+
+latest
+  tagged from drtran/patientportal:latest
+    will use insecure HTTPS or HTTP connections
+
+  * drtran/patientportal@sha256:c4a9d3b519b27b89261788bceafe3235604b33445f38004badfa5130b580d38c
+      Less than a second ago
+
+Image Name:	patientportal:latest
+Docker Image:	drtran/patientportal@sha256:c4a9d3b519b27b89261788bceafe3235604b33445f38004badfa5130b580d38c
+Name:		sha256:c4a9d3b519b27b89261788bceafe3235604b33445f38004badfa5130b580d38c
+Created:	Less than a second ago
+Annotations:	image.openshift.io/dockerLayersOrder=ascending
+Image Size:	99.68MB (first layer 2.066MB, last binary layer 43.15MB)
+Image Created:	47 hours ago
+Author:		<none>
+Arch:		amd64
+Command:	/bin/sh -c echo "The application will start in ${JHIPSTER_SLEEP}s..." &&     sleep ${JHIPSTER_SLEEP} &&     java ${JAVA_OPTS} -Djava.security.egd=file:/dev/./urandom -jar /app.war
+Working Dir:	<none>
+User:		<none>
+Exposes Ports:	8080/tcp
+Docker Labels:	<none>
+Environment:	PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/java-1.8-openjdk/jre/bin:/usr/lib/jvm/java-1.8-openjdk/bin
+		LANG=C.UTF-8
+		JAVA_HOME=/usr/lib/jvm/java-1.8-openjdk/jre
+		JAVA_VERSION=8u151
+		JAVA_ALPINE_VERSION=8.151.12-r0
+		SPRING_OUTPUT_ANSI_ENABLED=ALWAYS
+		JHIPSTER_SLEEP=0
+		JAVA_OPTS=
+
+kiet@kiet-VirtualBox:~$ oc new-app -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_ROOT_PASSWORD=password registry.access.redhat.com/openshift3/mysql-55-rhel7
+--> Found Docker image c7e7236 (14 months old) from registry.access.redhat.com for "registry.access.redhat.com/openshift3/mysql-55-rhel7"
+
+    MySQL 5.5 
+    --------- 
+    MySQL is a multi-user, multi-threaded SQL database server
+
+    Tags: database, mysql, mysql55
+
+    * An image stream will be created as "mysql-55-rhel7:latest" that will track this image
+    * This image will be deployed in deployment config "mysql-55-rhel7"
+    * Port 3306/tcp will be load balanced by service "mysql-55-rhel7"
+      * Other containers can access this service through the hostname "mysql-55-rhel7"
+    * This image declares volumes and will default to use non-persistent, host-local storage.
+      You can add persistent volumes later by running 'volume dc/mysql-55-rhel7 --add ...'
+
+--> Creating resources ...
+    imagestream "mysql-55-rhel7" created
+    deploymentconfig "mysql-55-rhel7" created
+    service "mysql-55-rhel7" created
+--> Success
+    Application is not exposed. You can expose services to the outside world by executing one or more of the commands below:
+     'oc expose svc/mysql-55-rhel7' 
+    Run 'oc status' to view your app.
+kiet@kiet-VirtualBox:~$ oc get all -o name
+deploymentconfigs/cotd
+deploymentconfigs/docker-registry
+deploymentconfigs/mysql-55-rhel7
+deploymentconfigs/petclinic
+buildconfigs/cotd
+buildconfigs/petclinic
+builds/cotd-1
+builds/petclinic-1
+imagestreams/cotd
+imagestreams/mysql-55-rhel7
+imagestreams/patientportal
+imagestreams/petclinic
+routes/cotd
+routes/petclinic
+pods/cotd-1-build
+pods/cotd-1-c48nb
+pods/docker-registry-1-brvd7
+pods/mysql-55-rhel7-1-2vz5q
+pods/mysql-55-rhel7-1-deploy
+pods/petclinic-1-48qtn
+pods/petclinic-1-build
+replicationcontrollers/cotd-1
+replicationcontrollers/docker-registry-1
+replicationcontrollers/mysql-55-rhel7-1
+replicationcontrollers/petclinic-1
+services/cotd
+services/docker-registry
+services/mysql-55-rhel7
+services/petclinic
+kiet@kiet-VirtualBox:~$ oc expose mysql-55-rhel7
+error: resource(s) were provided, but no name, label selector, or --all flag specified
+See 'oc expose -h' for help and examples.
+kiet@kiet-VirtualBox:~$ oc expose service mysql-55-rhel7
+route "mysql-55-rhel7" exposed
+kiet@kiet-VirtualBox:~$ oc describe route mysql-55-rhel7
+Name:			mysql-55-rhel7
+Namespace:		myproject
+Created:		42 seconds ago
+Labels:			app=mysql-55-rhel7
+Annotations:		openshift.io/host.generated=true
+Requested Host:		mysql-55-rhel7-myproject.127.0.0.1.nip.io
+			  exposed on router router 42 seconds ago
+Path:			<none>
+TLS Termination:	<none>
+Insecure Policy:	<none>
+Endpoint Port:		3306-tcp
+
+Service:	mysql-55-rhel7
+Weight:		100 (100%)
+Endpoints:	172.17.0.8:3306
+kiet@kiet-VirtualBox:~$ 
+```
+
+### Login to mysql @ 172.17.0.8:3306 from mysql workbench software
+
+- created a database: CREATE DATABASE PatientPortal
+
+Start a new app as follows:
+```
+kiet@kiet-VirtualBox:~$ oc new-app -e MYSQL_HOST=172.7.0.5 -e MYSQL_ROOT_PSW=password patientportal
+--> Found image c8eac70 (47 hours old) in image stream "myproject/patientportal" under tag "latest" for "patientportal"
+
+    * This image will be deployed in deployment config "patientportal"
+    * Port 8080/tcp will be load balanced by service "patientportal"
+      * Other containers can access this service through the hostname "patientportal"
+    * WARNING: Image "myproject/patientportal:latest" runs as the 'root' user which may not be permitted by your cluster administrator
+
+--> Creating resources ...
+    deploymentconfig "patientportal" created
+    service "patientportal" created
+--> Success
+    Application is not exposed. You can expose services to the outside world by executing one or more of the commands below:
+     'oc expose svc/patientportal' 
+    Run 'oc status' to view your app.
+kiet@kiet-VirtualBox:~$ oc expose service patientportal
+route "patientportal" exposed
+kiet@kiet-VirtualBox:~$ oc describe route patientportal
+Name:			patientportal
+Namespace:		myproject
+Created:		22 seconds ago
+Labels:			app=patientportal
+Annotations:		openshift.io/host.generated=true
+Requested Host:		patientportal-myproject.127.0.0.1.nip.io
+			  exposed on router router 22 seconds ago
+Path:			<none>
+TLS Termination:	<none>
+Insecure Policy:	<none>
+Endpoint Port:		8080-tcp
+
+Service:	patientportal
+Weight:		100 (100%)
+Endpoints:	<none>
+kiet@kiet-VirtualBox:~$ 
+
+```
+
+## JHipster & Logfile.xml
+I decided to use stdout for logging for now until I figure out how to get file permission to work under openshift/docker
+```
+  oc delete dc patientportal
+  oc delete svc patientportal
+  ./gradlew clean
+  ./gradlew -Pprod
+  ./gradlew -Pprod bootRepackage
+  ./gradlew -Pprod buildDocker
+  sudo docker tag patientportal:latest drtran/patientportal:latest
+  sudo docker push drtran/patientportal:latest
+  oc login -u system:admin
+  oc import-image drtran/patientportal --from=drtran/patientportal --insecure --confirm=true --all=true
+  oc login -u developer -p developer
+  oc get all -o name | grep patient
+  oc new-app -e MYSQL_HOST=172.17.0.8 -e MYSQL_ROOT_PSW=password  patientportal
+  oc expose svc patientportal
+  oc describe route patientportal
+
+
+  Name:			patientportal
+Namespace:		myproject
+Created:		9 seconds ago
+Labels:			app=patientportal
+Annotations:		openshift.io/host.generated=true
+Requested Host:		patientportal-myproject.127.0.0.1.nip.io
+			  exposed on router router 9 seconds ago
+Path:			<none>
+TLS Termination:	<none>
+Insecure Policy:	<none>
+Endpoint Port:		8080-tcp
+
+Service:	patientportal
+Weight:		100 (100%)
+Endpoints:	172.17.0.9:8080
+
+ ```

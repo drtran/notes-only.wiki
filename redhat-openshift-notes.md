@@ -51,6 +51,7 @@ Redhat Openshift client - oc - is now ready for use. I started up an openshift c
 ```
 cd oc-tool
 sudo ./oc cluster up --host-data-dir='/home/kiet/oc/profiles/drtran/data' --host-config-dir='/home/oc/profiles/drtran/config'
+
 ```
 The console url is given when the after a successfully start up. Mine is https://127.0.0.1:8443
 

@@ -32,4 +32,28 @@ chmod +x docker-machine-driver-kvm-ubuntu16.04
 sudo mv docker-machine-driver-kvm-ubuntu16.04 /usr/local/bin/docker-machine-driver-kvm
 ```
 ## Installing OpenShift Client (oc)
+* Download OC [here](https://github.com/openshift/origin/releases/download/v3.9.0/openshift-origin-client-tools-v3.9.0-191fece-linux-64bit.tar.gz)
+```
+wget https://github.com/openshift/origin/releases/download/v3.9.0/openshift-origin-client-tools-v3.9.0-191fece-linux-64bit.tar.gz
+tar xvf openshift-origin-client-tools-v3.9.0-191fece-linux-64bit.tar.gz
+mv openshift-origin-client-tools-v3.9.0-191fece-linux-64bit ~/oc-tool
+```
+I edit and source (.) my .bashrc to include the following lines:
+```
+export PATH=~/oc-tools:$PATH
+export PROFILE=drtran
+```
+then for one time:
+```
+. .bashrc
+```
+Redhat Openshift client - oc - is now ready for use. I started up an openshift cluster as follows:
+```
+oc cluster up --host-data-dir='~/oc/profiles/drtran/data' --host-config-dir='~/oc/profiles/drtran/config'
+```
+The console url is given when the after a successfully start up. Mine is https://127.0.0.1:8443
 
+That's it. To shutdown the cluster I use this command:
+```
+oc cluster down
+```

@@ -1,5 +1,5 @@
 # Install docker on ubuntu 16.04
-I followed the direction from this website: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04. The activity can be summarized as follows:
+I followed the direction from this website: https://docs.docker.com/install/linux/docker-ce/ubuntu/. The activity can be summarized as follows:
 ```
 
 ```

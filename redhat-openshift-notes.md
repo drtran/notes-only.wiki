@@ -49,11 +49,13 @@ then for one time:
 ```
 Redhat Openshift client - oc - is now ready for use. I started up an openshift cluster as follows:
 ```
-oc cluster up --host-data-dir='~/oc/profiles/drtran/data' --host-config-dir='~/oc/profiles/drtran/config'
+cd oc-tool
+sudo ./oc cluster up --host-data-dir='~/oc/profiles/drtran/data' --host-config-dir='~/oc/profiles/drtran/config'
 ```
 The console url is given when the after a successfully start up. Mine is https://127.0.0.1:8443
 
 That's it. To shutdown the cluster I use this command:
 ```
-oc cluster down
+cd oc-tool
+sudo ./oc cluster down
 ```

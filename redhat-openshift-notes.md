@@ -51,7 +51,8 @@ Redhat Openshift client - oc - is now ready for use. I started up an openshift c
 ```
 cd oc-tool
 sudo ./oc cluster up --host-data-dir='/home/kiet/oc/profiles/drtran/data' --host-config-dir='/home/oc/profiles/drtran/config'
-
+cd
+sudo chown -R kiet:kiet /home/kiet/.kube
 ```
 The console url is given when the after a successfully start up. Mine is https://127.0.0.1:8443
 
@@ -60,3 +61,12 @@ That's it. To shutdown the cluster I use this command:
 cd oc-tool
 sudo ./oc cluster down
 ```
+## Deploy a simple php sample app:
+This sample is from the DevOps for Openshift book:
+
+```
+oc new-app --name='cotd' --labels name='cotd' php~http://github.com/devops-with-openshift/cotd.git -e SELECTOR=cats
+oc expose service cotd
+oc describe route cotd
+```
+I use describe route to get the url for the newly deployed app.

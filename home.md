@@ -1,3 +1,5 @@
+my raw note is located here: [raw note](https://github.com/drtran/devops-scripts/wiki/my-raw-notes)
+
 # Scripts for openshift, docker, and jhipster.
 
 ## Pull and run mysql server:

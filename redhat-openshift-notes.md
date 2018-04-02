@@ -31,4 +31,5 @@ wget https://github.com/dhiltgen/docker-machine-kvm/releases/download/v0.10.0/do
 chmod +x docker-machine-driver-kvm-ubuntu16.04
 sudo mv docker-machine-driver-kvm-ubuntu16.04 /usr/local/bin/docker-machine-driver-kvm
 ```
+## Installing OpenShift Client (oc)
 

@@ -1,3 +1,8 @@
+# Install docker on ubuntu 16.04
+I followed the direction from this website: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04. The activity can be summarized as follows:
+```
+
+```
 # Make a docker image from jhipster project:
 The following activities are for packaging and making a docker image for a JHipster Monolithic Java Web Application project
 ```

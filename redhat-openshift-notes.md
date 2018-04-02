@@ -50,7 +50,7 @@ then for one time:
 Redhat Openshift client - oc - is now ready for use. I started up an openshift cluster as follows:
 ```
 cd oc-tool
-sudo ./oc cluster up --host-data-dir='~/oc/profiles/drtran/data' --host-config-dir='~/oc/profiles/drtran/config'
+sudo ./oc cluster up --host-data-dir='/home/kiet/oc/profiles/drtran/data' --host-config-dir='/home/oc/profiles/drtran/config'
 ```
 The console url is given when the after a successfully start up. Mine is https://127.0.0.1:8443
 

@@ -1,0 +1,52 @@
+# Introduction
+I started to learn more about JHIPSTER Scaffolding framework so that I can develop, test and deploy both `monolithic` and `microservice` applications quicker. At least, that is the promise. I am going to learn and do JHIPSTER using Ubuntu 16.04 Desktop VM running on my Windows 10 with Oracle VirtualBox 5.x.
+
+I am going to need the following software and tools:
+- Language: `Java JDK 1.8`
+- Build Tool: `Gradle 4.x`
+- Source Code Control Tool: `git`
+- Integrated Development Environment (IDE): `Eclipse version Oxygen`
+- Package Manager: `Node.js version 6.x LTS`
+- Package Manager: `Yarn version 0.27`
+
+## Installing `Java JDK 1.8`
+I use the following site to install ORACLE JDK 8: [https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-get-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-get-on-ubuntu-16-04).
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+java -version
+ls /usr/lib/jvm/java-8-oracle/
+java -version
+   java version "1.8.0_161"
+   Java(TM) SE Runtime Environment (build 1.8.0_161-b12)
+   Java HotSpot(TM) 64-Bit Server VM (build 25.161-b12, mixed mode)
+```
+
+After a successful installation using above steps, a version of Oracle JDK 8 will be stored here `/usr/lib/jvm/java-8-oracle/`
+
+## Installing `Gradle 4.6`
+I installed this manully by following the instruction from this website: [https://gradle.org/install/](https://gradle.org/install/)
+
+```
+sudo mkdir /opt/gradle
+sudo mv gradle-4.6 /opt/gradle/.
+vi .bashrc (add export PATH=$PATH:/opt/gradle/gradle-4.6/bin)
+. .bashrc
+gradle -version
+
+  ------------------------------------------------------------
+  Gradle 4.6
+  ------------------------------------------------------------
+  
+  Build time:   2018-02-28 13:36:36 UTC
+  Revision:     8fa6ce7945b640e6168488e4417f9bb96e4ab46c
+  
+  Groovy:       2.4.12
+  Ant:          Apache Ant(TM) version 1.9.9 compiled on February 2 2017
+  JVM:          1.8.0_161 (Oracle Corporation 25.161-b12)
+  OS:           Linux 4.13.0-36-generic amd64
+
+```
+

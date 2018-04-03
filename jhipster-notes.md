@@ -4,7 +4,7 @@ I started to learn more about JHIPSTER Scaffolding framework so that I can devel
 I am going to need the following software and tools:
 - Language: `Java JDK 1.8`
 - Build Tool: `Gradle 4.x`
-- Source Code Control Tool: `git`
+- Source Code Control Tool: `git` (Ubuntu comes with `git version 2.7.4`)
 - Integrated Development Environment (IDE): `Eclipse version Oxygen`
 - Package Manager: `Node.js version 6.x LTS`
 - Package Manager: `Yarn version 0.27`
@@ -49,4 +49,19 @@ gradle -version
   OS:           Linux 4.13.0-36-generic amd64
 
 ```
+## Installing `Eclipse IDE Oxygen`.
+I manually downloaded the software from http://www.eclipse.org. I then placed the folder under my `~/dev/bin` folder. I then run Eclipse from the downloaded folder. It is a straightforward process.
 
+I chose `package` download for `64-bit Linux`
+
+## Installing `node.js 8.x LTS`
+I used this website for installing `node.js 8.x LTS`: [https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04). I chose installation using a PPA option.
+
+```
+cd ~
+curl -sL https://deb.nodesource.com/setup_8.x -o nodesource_setup.sh
+sudo bash nodesource_setup.sh
+sudo apt-get install nodejs
+nodejs -v
+  v8.11.1
+```

@@ -8,6 +8,7 @@ I am going to need the following software and tools:
 - Integrated Development Environment (IDE): `Eclipse version Oxygen`
 - Package Manager: `Node.js version 6.x LTS`
 - Package Manager: `Yarn version 0.27`
+- Additional installation of `yeoman` and `jhipster generator`
 
 ## Installing `Java JDK 1.8`
 I use the following site to install ORACLE JDK 8: [https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-get-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-java-with-apt-get-on-ubuntu-16-04).
@@ -79,3 +80,12 @@ nodejs -v
 npm -v
   5.6.0
 ```
+## Additional installation of `yeoman` and `jhipster generator`
+
+```
+yarn global add yo
+sudo npm install --global yo
+npm install generator-jhipster
+yarn global add generator-jhipster
+```
+Start using JHipster by issuing command `yo jhipster`. Answer the questions to build your application.

@@ -84,3 +84,57 @@ Visit the website via one of these URLs:
 ``` http://petclinic-latest-myproject.127.0.0.1.nip.io/petclinic/ ```
 or 
 ``` http://172.17.0.5:8080/petclinic/.```
+
+## Import and deploy an image from Docker's Hub:
+The imported image is a Java monolithic web application that was developed using JHIPSTER Scaffolding framework. It requires a backend database server. I chose MySQL database server. It requires a preexistent database named PatientPortal. The following steps are done prior to importing the docker image:
+
+```
+oc new-app -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_ROOT_PASSWORD=password registry.access.redhat.com/openshift3/mysql-55-rhel7
+oc expose mysql-55-rhel7
+oc expose service mysql-55-rhel7
+oc describe route mysql-55-rhel7
+```
+
+- Install MySQL workbench 6.3.
+- Connect to MySQL database at 172.17.0.7 (obtain the IP via oc describe route mysql-55-rhel7)
+- Create PatientPortal database:
+  CREATE DATABASE PatientPortal
+
+I then import the docker image and create a new application named patient portal:
+```
+oc login -u system:admin
+oc import-image drtran/patientportal --from=drtran/patientportal --insecure --confirm=true --all=true
+oc login -u developer -p developer
+oc new-app -e MYSQL_HOST=172.17.0.7 -e MYSQL_ROOT_PSW=password  patientportal
+
+oc logs -f patientportal-1-xpfrq
+```
+The output looks like this from the 'logs' command:
+```
+kiet@kiet-VirtualBox:~$ oc logs -f patientportal-1-xpfrq
+The application will start in 0s...
+
+        ██╗ ██╗   ██╗ ████████╗ ███████╗   ██████╗ ████████╗ ████████╗ ███████╗
+        ██║ ██║   ██║ ╚══██╔══╝ ██╔═══██╗ ██╔════╝ ╚══██╔══╝ ██╔═════╝ ██╔═══██╗
+        ██║ ████████║    ██║    ███████╔╝ ╚█████╗     ██║    ██████╗   ███████╔╝
+  ██╗   ██║ ██╔═══██║    ██║    ██╔════╝   ╚═══██╗    ██║    ██╔═══╝   ██╔══██║
+  ╚██████╔╝ ██║   ██║ ████████╗ ██║       ██████╔╝    ██║    ████████╗ ██║  ╚██╗
+   ╚═════╝  ╚═╝   ╚═╝ ╚═══════╝ ╚═╝       ╚═════╝     ╚═╝    ╚═══════╝ ╚═╝   ╚═╝
+
+:: JHipster 🤓  :: Running Spring Boot 1.5.10.RELEASE ::
+:: http://www.jhipster.tech ::
+
+2018-04-03 09:28:47.726  INFO 8 --- [           main] c.e.patientportal.PatientPortalApp       : Starting PatientPortalApp on patientportal-1-xpfrq with PID 8 (/app.war started by ? in /usr/src/patientportal)
+2018-04-03 09:28:47.735  INFO 8 --- [           main] c.e.patientportal.PatientPortalApp       : The following profiles are active: prod
+2018-04-03 09:28:52.257  INFO 8 --- [           main] c.e.patientportal.config.WebConfigurer   : Web application configuration, using profiles: prod
+2018-04-03 09:28:52.266  INFO 8 --- [           main] c.e.patientportal.config.WebConfigurer   : Web application fully configured
+2018-04-03 09:29:02.444  INFO 8 --- [           main] c.e.patientportal.PatientPortalApp       : Started PatientPortalApp in 15.986 seconds (JVM running for 16.707)
+2018-04-03 09:29:02.444  INFO 8 --- [           main] c.e.patientportal.PatientPortalApp       : 
+----------------------------------------------------------
+	Application 'PatientPortal' is running! Access URLs:
+	Local: 		http://localhost:8080
+	External: 	http://172.17.0.8:8080
+	Profile(s): 	[prod]
+----------------------------------------------------------
+
+```

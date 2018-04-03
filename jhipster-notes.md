@@ -65,3 +65,17 @@ sudo apt-get install nodejs
 nodejs -v
   v8.11.1
 ```
+## Installing `Yarn 1.5.1`:
+I used this website: https://yarnpkg.com/lang/en/docs/install/
+
+```
+curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt-get update && sudo apt-get install yarn
+yarn -v
+  1.5.1
+nodejs -v
+  8.11.1
+npm -v
+  5.6.0
+```

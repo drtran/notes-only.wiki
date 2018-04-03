@@ -69,4 +69,18 @@ oc new-app --name='cotd' --labels name='cotd' php~http://github.com/devops-with-
 oc expose service cotd
 oc describe route cotd
 ```
-I use describe route to get the url for the newly deployed app.
+I use describe route to get the url for the newly deployed app from a browser.
+
+
+## Build and deploy a sample code from spring framework:
+```
+oc new-build https://github.com/drtran/forked-spring-petclinic.git --name=petclinic-latest --image-stream=openshift/wildfly:10.1
+oc logs -f bc/petclinic-latest
+oc new-app petclinic-latest:latest --name=petclinic-latest
+oc expose svc petclinic-latest
+oc describe route petclinic-latest
+```
+Visit the website via one of these URLs: 
+``` http://petclinic-latest-myproject.127.0.0.1.nip.io/petclinic/ ```
+or 
+``` http://172.17.0.5:8080/petclinic/.```

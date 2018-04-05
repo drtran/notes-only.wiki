@@ -86,7 +86,9 @@ or
 ``` http://172.17.0.5:8080/petclinic/.```
 
 ## Import and deploy an image from Docker's Hub:
-The imported image is a Java monolithic web application that was developed using JHIPSTER Scaffolding framework. It requires a backend database server. I chose MySQL database server. It requires a preexistent database named PatientPortal. The following steps are done prior to importing the docker image:
+The imported image is a Java monolithic web application that was developed using JHIPSTER Scaffolding framework. It requires a backend database server. I chose MySQL database server. It requires a preexistent database named PatientPortal. The following steps show how to create an instance of MySQL on an Openshift cluster:
+
+### MySQL Instance 
 
 ```
 oc new-app -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_ROOT_PASSWORD=password registry.access.redhat.com/openshift3/mysql-55-rhel7
@@ -99,6 +101,10 @@ oc describe route mysql-55-rhel7
 - Connect to MySQL database at 172.17.0.7 (obtain the IP via oc describe route mysql-55-rhel7)
 - Create PatientPortal database:
   CREATE DATABASE PatientPortal
+
+It is important to note that the IP address of the MySQL instance varies. 
+
+### Import a Docker image & run a container on OpenShift
 
 I then import the docker image and create a new application named patient portal:
 ```
